@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-purple: #2E1065;
+  --color-deep-purple-light: #3B1480;
+  --color-deep-purple-dark: #1A0A3E;
+  --color-electric-blue: #3B82F6;
+  --color-electric-blue-light: #60A5FA;
+  --color-electric-blue-dark: #2563EB;
+  --color-neon-green: #22C55E;
+  --color-amber-warn: #F59E0B;
+  --color-danger-red: #EF4444;
+  --color-surface: #0F0A1E;
+  --color-surface-raised: #1A1132;
+  --color-surface-overlay: #241A42;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-border: #2E2452;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-deep-purple);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-electric-blue);
+}
+
+/* Glow Utilities */
+.glow-blue {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3), 0 0 30px rgba(59, 130, 246, 0.1);
+}
+.glow-green {
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3), 0 0 30px rgba(34, 197, 94, 0.1);
+}
+.glow-red {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4), 0 0 30px rgba(239, 68, 68, 0.15);
+}
+.glow-amber {
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3), 0 0 30px rgba(245, 158, 11, 0.1);
+}
+
+.glass {
+  background: rgba(26, 17, 50, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+.glass-strong {
+  background: rgba(26, 17, 50, 0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Pulse Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-radar {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Pin pulse on map */
+@keyframes pin-pulse {
+  0% { r: 6; opacity: 0.9; }
+  100% { r: 20; opacity: 0; }
+}
+
+/* Progress bar stripe */
+@keyframes stripe-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+.stripe-animate {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.1) 25%, transparent 25%,
+    transparent 50%, rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0.1) 75%, transparent 75%
+  );
+  background-size: 40px 40px;
+  animation: stripe-move 1s linear infinite;
+}
+
+/* Leaflet custom styles */
+@keyframes leaflet-pin-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.custom-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-container {
+  background: #0F0A1E !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #1A1132 !important;
+  border: 1px solid rgba(59,130,246,0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  color: #F1F5F9 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-popup-tip {
+  background: #1A1132 !important;
+  border: 1px solid rgba(59,130,246,0.15) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #64748B !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(15,10,30,0.7) !important;
+  color: #475569 !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #3B82F6 !important;
+}
+
